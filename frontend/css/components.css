@@ -1,0 +1,292 @@
+/* ==========================================================================
+   StankinHub Interactive UI Components
+   ========================================================================== */
+
+/* 1. Buttons with Click Micro-interaction */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: var(--transition-fast);
+    outline: none;
+}
+
+.btn:active {
+    transform: scale(0.97); /* Micro-animation: Click feedback */
+}
+
+.btn-primary {
+    background-color: var(--color-primary);
+    color: var(--color-text-white);
+}
+
+.btn-primary:hover {
+    background-color: var(--color-primary-dark);
+}
+
+.btn-secondary {
+    background-color: var(--color-card-bg);
+    border-color: var(--color-border);
+    color: var(--color-text-main);
+}
+
+.btn-secondary:hover {
+    background-color: var(--color-bg-light);
+    border-color: #d1d1e0;
+}
+
+.btn-icon {
+    padding: 10px;
+    border-radius: var(--radius-md);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+/* 2. Premium Notion-like Cards */
+.card {
+    background-color: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    padding: 24px;
+    transition: var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-2px); /* Slight hover lift */
+    box-shadow: var(--shadow-hover);
+}
+
+/* Match Cards with accent band */
+.match-card {
+    border-left: 5px solid var(--direction-color, var(--color-primary));
+}
+
+.match-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background-color: var(--direction-color, var(--color-primary));
+}
+
+.match-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+/* 3. Avatars & Initials */
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--color-text-white);
+    background-color: var(--direction-color, var(--color-primary));
+    flex-shrink: 0;
+}
+
+.avatar-large {
+    width: 80px;
+    height: 80px;
+    font-size: 1.8rem;
+}
+
+/* 4. Tags and Badges */
+.tag-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.tag {
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-bg-light);
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border);
+}
+
+.tag-accent {
+    background-color: var(--color-primary-light);
+    color: var(--color-primary);
+    border-color: #c7d2fe;
+}
+
+/* 5. Match Score styling with bouncy cubic-bezier */
+.match-score {
+    font-family: var(--font-heading);
+    font-weight: 900;
+    font-size: 2.2rem;
+    color: var(--direction-color, var(--color-primary));
+    line-height: 1;
+    letter-spacing: -0.05em;
+    animation: elastic-score 600ms cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+/* 6. Premium AI Explanation Block */
+.ai-explanation {
+    background-color: rgba(65, 73, 242, 0.05); /* very soft blue tint */
+    border: 1px dashed rgba(65, 73, 242, 0.2);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    margin: 16px 0;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: #2b308e;
+    font-style: italic;
+    position: relative;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.ai-explanation svg {
+    color: var(--color-primary);
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+}
+
+/* 7. Forms and Fields */
+.form-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.form-label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+    margin-bottom: 8px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--color-text-main);
+    background-color: var(--color-card-bg);
+    transition: var(--transition-fast);
+    outline: none;
+}
+
+.form-input:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(65, 73, 242, 0.1);
+}
+
+/* Direction Indicator stripe in form */
+.direction-indicator-stripe {
+    height: 4px;
+    width: 100%;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    background-color: transparent;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    transition: var(--transition-normal);
+}
+
+/* 8. Modern Toast Notifications */
+.toast-container {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.toast {
+    background-color: var(--color-text-main);
+    color: var(--color-text-white);
+    padding: 12px 20px;
+    border-radius: var(--radius-md);
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-deep);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transform: translateY(100px);
+    opacity: 0;
+    animation: toast-in 300ms cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.toast-success {
+    border-left: 4px solid var(--color-edb);
+}
+
+.toast-error {
+    border-left: 4px solid var(--color-mdb);
+}
+
+/* 9. Modals */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(26, 26, 46, 0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition-normal);
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-content {
+    background-color: var(--color-card-bg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-deep);
+    width: 100%;
+    max-width: 500px;
+    padding: 32px;
+    transform: scale(0.9);
+    transition: var(--transition-normal);
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1);
+}

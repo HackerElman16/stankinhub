@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет StankinHub — МГТУ Станкин</title>
+    
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar scrolled">
+        <div class="nav-brand" onclick="window.location.href='/'">
+            <span>🎓</span> StankinHub
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link">Главная</a>
+            <a href="/explore" class="nav-link">Студенты</a>
+            <a href="/matches" class="nav-link">Рекомендации</a>
+        </div>
+        <div class="nav-actions">
+            <button class="btn btn-secondary" onclick="API.logout()">Выйти</button>
+        </div>
+    </nav>
+
+    <!-- Main Dashboard Container -->
+    <main class="container" style="padding-top: 100px;">
+        
+        <!-- Dashboard Navigation Menu Tabs -->
+        <div style="display: flex; gap: 12px; margin-bottom: 32px; border-bottom: 1px solid var(--color-border); padding-bottom: 12px;" class="scroll-filters">
+            <button class="btn btn-primary dashboard-tab active" data-tab="profile">👤 Мой профиль</button>
+            <button class="btn btn-secondary dashboard-tab" data-tab="matches">🔥 Рекомендации ИИ</button>
+            <button class="btn btn-secondary dashboard-tab" data-tab="saved">⭐️ Сохранённые контакты</button>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1.8fr 1.2fr; gap: 32px;" class="grid-2">
+            
+            <!-- Dynamic Dashboard Panes -->
+            <div id="dashboard-panes">
+                
+                <!-- Pane 1: Profile Details -->
+                <div class="dashboard-pane active" id="pane-profile">
+                    <div class="card reveal active" style="padding: 40px; display: flex; flex-direction: column; gap: 24px; position: relative;">
+                        
+                        <div style="position: absolute; top: 32px; right: 32px;">
+                            <button class="btn btn-secondary" id="edit-profile-btn">Редактировать</button>
+                        </div>
+
+                        <!-- User Intro Row -->
+                        <div style="display: flex; align-items: center; gap: 24px; border-bottom: 1px solid var(--color-border); padding-bottom: 24px;">
+                            <div id="profile-avatar-holder">
+                                <!-- Rendered dynamically by profile.js -->
+                            </div>
+                            <div>
+                                <h2 id="profile-full-name" style="font-size: 1.6rem; margin-bottom: 8px;">Загрузка...</h2>
+                                <code class="code-group" id="profile-group-code" style="padding: 4px 8px; border: 1px solid; border-radius: 4px; font-weight: 700; font-size: 0.9rem;">...</code>
+                            </div>
+                        </div>
+
+                        <!-- Bio Block -->
+                        <div>
+                            <h4 class="form-label" style="font-size: 0.8rem; text-transform: uppercase;">О себе (Био)</h4>
+                            <p id="profile-bio-text" style="font-size: 0.95rem; line-height: 1.6; color: var(--color-text-muted); font-style: italic;"></p>
+                        </div>
+
+                        <!-- Skills list -->
+                        <div>
+                            <h4 class="form-label" style="font-size: 0.8rem; text-transform: uppercase;">Мои навыки</h4>
+                            <div class="tag-container" id="profile-skills-tags"></div>
+                        </div>
+
+                        <!-- Goals list -->
+                        <div>
+                            <h4 class="form-label" style="font-size: 0.8rem; text-transform: uppercase;">Мои цели на платформе</h4>
+                            <div class="tag-container" id="profile-goals-tags"></div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Pane 2: Match Recommendations Grid -->
+                <div class="dashboard-pane" id="pane-matches">
+                    <div style="display: flex; flex-direction: column; gap: 24px;" id="matches-grid-holder">
+                        <!-- Loaded dynamically by matches.js -->
+                    </div>
+                </div>
+
+                <!-- Pane 3: Bookmarks saved matches Grid -->
+                <div class="dashboard-pane" id="pane-saved">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;" id="saved-grid-holder" class="grid-2">
+                        <!-- Loaded dynamically by matches.js -->
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Side column: Notifications and Scheduler health status -->
+            <div style="display: flex; flex-direction: column; gap: 24px;">
+                
+                <!-- Notification Center Widget -->
+                <div class="card reveal active" style="padding: 24px;">
+                    <h3 style="font-size: 1.15rem; margin-bottom: 20px;">🔔 Уведомления</h3>
+                    <div style="display: flex; flex-direction: column; gap: 16px;" id="notifications-holder">
+                        <!-- Rendered by profile.js -->
+                    </div>
+                </div>
+
+                <!-- AI Scheduler telemetry status widget -->
+                <div class="card reveal active" style="padding: 24px; border-left: 4px solid var(--color-edb);">
+                    <h4 style="font-size: 0.95rem; margin-bottom: 8px; font-weight: 700; color: var(--color-edb);">🤖 ИИ-Мониторинг</h4>
+                    <p style="font-size: 0.88rem; color: var(--color-text-muted); line-height: 1.5; margin-bottom: 12px;">
+                        Дайджест ИИ-подборов генерируется ежедневно в 10:00 утра. Новые совпадения рассчитываются в фоновом режиме при регистрации студентов.
+                    </p>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span style="width: 10px; height: 10px; border-radius: 50%; background-color: var(--color-edb); display: inline-block;" class="glow-active"></span>
+                        <span style="font-size: 0.8rem; font-weight: 600; color: var(--color-edb);">Все системы работают в штатном режиме</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- 7. Profile Edit Modal Overlay Dialog -->
+    <div class="modal-overlay" id="profile-edit-modal">
+        <div class="modal-content">
+            <h2 style="font-size: 1.5rem; margin-bottom: 8px;">Редактировать профиль</h2>
+            <p style="color: var(--color-text-muted); font-size: 0.88rem; margin-bottom: 24px;">Обновите свои личные данные. Изменение навыков доступно через бота.</p>
+            
+            <form id="edit-profile-form">
+                <div class="form-group">
+                    <label class="form-label" for="edit-firstname">Имя</label>
+                    <input type="text" id="edit-firstname" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="edit-lastname">Фамилия</label>
+                    <input type="text" id="edit-lastname" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="edit-group">Группа</label>
+                    <input type="text" id="edit-group" class="form-input" required style="text-transform: uppercase;">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="edit-bio">О себе</label>
+                    <textarea id="edit-bio" class="form-input" rows="4" required></textarea>
+                </div>
+                
+                <div style="display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px;">
+                    <button type="button" class="btn btn-secondary" id="cancel-modal-btn">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Сохранить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation Tab Bar -->
+    <div class="mobile-nav">
+        <div class="mobile-nav-items">
+            <a href="/" class="mobile-nav-item">
+                📊 <span>Главная</span>
+            </a>
+            <a href="/explore" class="mobile-nav-item">
+                🔍 <span>Поиск</span>
+            </a>
+            <a href="/matches" class="mobile-nav-item">
+                🔥 <span>Матчи</span>
+            </a>
+            <a href="/profile" class="mobile-nav-item active">
+                👤 <span>Профиль</span>
+            </a>
+        </div>
+    </div>
+
+    <style>
+        .dashboard-pane {
+            display: none;
+        }
+        .dashboard-pane.active {
+            display: block;
+            animation: toast-in 300ms ease forwards;
+        }
+        .notification-item {
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            background-color: var(--color-bg-light);
+            border-left: 3px solid var(--color-border);
+            font-size: 0.88rem;
+        }
+        .notification-item.unread {
+            border-left-color: var(--color-primary);
+            background-color: var(--color-primary-light);
+        }
+        .notif-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+        .notif-date {
+            font-size: 0.75rem;
+            color: var(--color-text-muted);
+            font-weight: 500;
+        }
+        .notif-message {
+            color: var(--color-text-muted);
+            line-height: 1.4;
+            margin-bottom: 8px;
+        }
+        .btn-read-mark {
+            padding: 2px 8px;
+            font-size: 0.75rem;
+            border-radius: 4px;
+        }
+    </style>
+
+    <!-- Script loading -->
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/matches.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

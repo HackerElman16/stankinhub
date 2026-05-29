@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Рекомендации — StankinHub</title>
+    
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar scrolled">
+        <div class="nav-brand" onclick="window.location.href='/'">
+            <span>🎓</span> StankinHub
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link">Главная</a>
+            <a href="/explore" class="nav-link">Студенты</a>
+            <a href="/matches" class="nav-link active">Рекомендации</a>
+        </div>
+        <div class="nav-actions">
+            <a href="/profile" class="btn btn-secondary">Кабинет</a>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="container" style="padding-top: 100px; max-width: 800px;">
+        
+        <div style="margin-bottom: 40px; text-align: center;" class="reveal active">
+            <span style="font-size: 3rem; display: block; margin-bottom: 12px;">🧠</span>
+            <h2 style="font-size: 2rem; margin-bottom: 8px;">AI-Рекомендации по матчингу</h2>
+            <p style="color: var(--color-text-muted); font-size: 0.95rem; max-width: 600px; margin: 0 auto;">
+                Локальная модель Gemma 4 (gemma4:e2b) анализирует интересы, группы и навыки других студентов МГТУ Станкин, чтобы подобрать вам идеальных партнеров для проектов и учебы.
+            </p>
+        </div>
+
+        <!-- Matches Cards Holder -->
+        <div style="display: flex; flex-direction: column; gap: 24px;" id="matches-grid-holder">
+            <!-- Loaded dynamically by matches.js -->
+        </div>
+
+    </main>
+
+    <!-- Mobile Navigation Tab Bar -->
+    <div class="mobile-nav">
+        <div class="mobile-nav-items">
+            <a href="/" class="mobile-nav-item">
+                📊 <span>Главная</span>
+            </a>
+            <a href="/explore" class="mobile-nav-item">
+                🔍 <span>Поиск</span>
+            </a>
+            <a href="/matches" class="mobile-nav-item active">
+                🔥 <span>Матчи</span>
+            </a>
+            <a href="/profile" class="mobile-nav-item">
+                👤 <span>Профиль</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Script loading -->
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/matches.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load matches on dedicated page load
+            MatchesView.loadMatches();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+/* ==========================================================================
+   StankinHub Adaptive Layout Media Queries
+   ========================================================================== */
+
+/* 1. Large Screens & Workstations (Up to 1440px) */
+@media (max-width: 1440px) {
+    .container {
+        max-width: 1200px;
+    }
+}
+
+/* 2. Tablets and Medium Devices (Max 1024px) */
+@media (max-width: 1024px) {
+    .navbar {
+        padding: 0 24px;
+    }
+    
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 130px;
+        padding-bottom: 70px;
+        text-align: center;
+    }
+
+    .hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-stats {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .floating-card-wrapper {
+        display: none; /* Hide floating card on tablet/mobile as requested */
+    }
+
+    .grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* 3. Phablets & Portrait Tablets (Max 768px) */
+@media (max-width: 768px) {
+    main {
+        padding-top: 80px;
+        padding-bottom: 80px; /* space for bottom navigation */
+    }
+
+    /* Navbar transitions into Mobile Layout */
+    .nav-links, .nav-actions {
+        display: none; /* Hide standard nav menus */
+    }
+
+    /* Activate Bottom Fixed Navigation for mobile */
+    .mobile-nav {
+        display: block;
+    }
+
+    .grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-4 {
+        grid-template-columns: 1fr;
+    }
+
+    /* Horizontal scroll filter bar for categories */
+    .scroll-filters {
+        display: flex !important;
+        overflow-x: auto;
+        white-space: nowrap;
+        padding-bottom: 8px;
+        gap: 8px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .scroll-filters::-webkit-scrollbar {
+        display: none; /* Hide scrollbars for slick touch scroll */
+    }
+    
+    .scroll-filters .btn {
+        flex: 0 0 auto;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+    }
+}
+
+/* 4. Small Mobile Phones (Max 480px / 375px) */
+@media (max-width: 480px) {
+    html {
+        font-size: 14px; /* Slightly reduce baseline sizing */
+    }
+
+    .navbar {
+        height: 60px;
+    }
+
+    .hero {
+        padding-left: 20px;
+        padding-right: 20px;
+        padding-top: 100px;
+    }
+
+    .hero-title {
+        font-size: 2.2rem;
+    }
+
+    .hero-stats {
+        grid-template-columns: 1fr;
+        gap: 16px;
+        text-align: center;
+    }
+
+    .card {
+        padding: 16px;
+    }
+    
+    .match-score {
+        font-size: 1.8rem;
+    }
+
+    /* Modal scaling */
+    .modal-content {
+        padding: 20px;
+        width: 95%;
+    }
+}

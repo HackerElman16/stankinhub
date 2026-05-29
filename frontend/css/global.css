@@ -1,0 +1,118 @@
+/* ==========================================================================
+   StankinHub Global Design System & Variables
+   ========================================================================== */
+
+/* Import Premium Fonts from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Unbounded:wght@400;700;800;900&display=swap');
+
+:root {
+    /* Brand Colors */
+    --color-primary: #4149f2;        /* Lebedev Stankin Brand Blue */
+    --color-primary-dark: #2a31d0;
+    --color-primary-light: #eef0ff;
+    
+    --color-bg-light: #f8f8fc;
+    --color-bg-dark: #1a1a2e;        /* Dark Hero Background */
+    --color-card-bg: #ffffff;
+    --color-border: #e6e6f0;
+    
+    /* Text Colors */
+    --color-text-main: #1d1d21;
+    --color-text-muted: #626272;
+    --color-text-white: #ffffff;
+
+    /* Stankin Direction Category Colors */
+    --color-idb: #4149f2;            /* ИДБ: Информационные технологии (Синий) */
+    --color-mdb: #dc2626;            /* МДБ: Машиностроение (Красный) */
+    --color-adb: #0891b2;            /* АДБ: Автоматизация (Голубой) */
+    --color-kdb: #7c3aed;            /* КДБ: Компьютерные системы (Фиолетовый) */
+    --color-edb: #059669;            /* ЭДБ: Экономика (Зеленый) */
+    --color-other: #6b7280;
+
+    /* Shadows (Notion premium minimal style) */
+    --shadow-soft: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow-hover: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-deep: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+
+    /* Fonts */
+    --font-heading: 'Unbounded', system-ui, -apple-system, sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-code: 'JetBrains Mono', monospace;
+
+    /* Layout metrics */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-full: 9999px;
+    
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-normal: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* CSS Reset */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--color-bg-light);
+    color: var(--color-text-main);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+}
+
+/* Typography styles */
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--color-text-main);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.03em; /* tight tracking for Unbounded */
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: var(--transition-fast);
+}
+
+/* Custom Minimal Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg-light);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #d1d1e0;
+    border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a3a3c2;
+}
+
+/* Common Utility classes */
+.code-group {
+    font-family: var(--font-code);
+    font-weight: 500;
+}
+
+.text-gradient {
+    background: linear-gradient(135deg, var(--color-primary), #6366f1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель управления StankinHub — МГТУ Станкин</title>
+    
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar scrolled">
+        <div class="nav-brand" onclick="window.location.href='/'">
+            <span>🎓</span> StankinHub Панель управления
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link">Главная</a>
+            <a href="/explore" class="nav-link">Студенты</a>
+            <a href="/profile" class="nav-link">Личный кабинет</a>
+        </div>
+        <div class="nav-actions">
+            <a href="/profile" class="btn btn-secondary">Кабинет</a>
+        </div>
+    </nav>
+
+    <!-- Main Admin Container -->
+    <main class="container" style="padding-top: 100px;">
+        
+        <div style="margin-bottom: 40px;" class="reveal active">
+            <h2 style="font-size: 2rem; margin-bottom: 8px;">Панель администратора</h2>
+            <p style="color: var(--color-text-muted); font-size: 0.95rem;">Управляйте базой данных студентов, отслеживайте статистику системы и делайте системные объявления.</p>
+        </div>
+
+        <!-- Telemetry Stats Cards Grid -->
+        <div class="grid-3 style-row-3" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 32px;">
+            <div class="card reveal active" style="border-left: 4px solid var(--color-primary);">
+                <span style="font-size: 0.8rem; color: var(--color-text-muted); text-transform: uppercase; font-weight: 700;">Всего студентов зарегистрировано</span>
+                <h3 id="stat-total-users" style="font-size: 2.2rem; font-weight: 800; margin-top: 8px; font-family: var(--font-heading);">0</h3>
+            </div>
+            <div class="card reveal active" style="border-left: 4px solid var(--color-edb);">
+                <span style="font-size: 0.8rem; color: var(--color-text-muted); text-transform: uppercase; font-weight: 700;">Сгенерировано матчей в ИИ-кэше</span>
+                <h3 id="stat-total-matches" style="font-size: 2.2rem; font-weight: 800; margin-top: 8px; font-family: var(--font-heading);">0</h3>
+            </div>
+            <div class="card reveal active" style="border-left: 4px solid var(--color-mdb);">
+                <span style="font-size: 0.8rem; color: var(--color-text-muted); text-transform: uppercase; font-weight: 700;">Жалоб / Репортов на студентов</span>
+                <h3 id="stat-total-reports" style="font-size: 2.2rem; font-weight: 800; margin-top: 8px; font-family: var(--font-heading);">0</h3>
+            </div>
+        </div>
+
+        <!-- Row 2: Analytics Chart and System Broadcast Form -->
+        <div style="display: grid; grid-template-columns: 1.2fr 1.8fr; gap: 32px; margin-bottom: 32px;" class="grid-2">
+            
+            <!-- Pure Canvas direction distribution distribution -->
+            <div class="card reveal active" style="padding: 24px; text-align: center;">
+                <h3 style="font-size: 1.1rem; margin-bottom: 20px; text-align: left;">📊 Направления в Станкине</h3>
+                <div style="display: flex; justify-content: center; align-items: center; min-height: 250px;">
+                    <canvas id="direction-distribution-canvas" style="max-width: 100%; height: auto;"></canvas>
+                </div>
+            </div>
+
+            <!-- Global Broadcast Draft Form -->
+            <div class="card reveal active" style="padding: 24px;">
+                <h3 style="font-size: 1.1rem; margin-bottom: 16px;">📢 Сделать рассылку по всему сообществу</h3>
+                <p style="color: var(--color-text-muted); font-size: 0.85rem; margin-bottom: 20px;">
+                    Сообщение будет мгновенно доставлено всем зарегистрированным студентам Станкина на платформе в раздел уведомлений и в личные сообщения Telegram бота.
+                </p>
+                <form id="broadcast-message-form">
+                    <div class="form-group">
+                        <label class="form-label" for="broadcast-title">Заголовок рассылки</label>
+                        <input type="text" id="broadcast-title" class="form-input" placeholder="Например, Хакатон от Станкина 2026!" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="broadcast-text">Текст сообщения</label>
+                        <textarea id="broadcast-text" class="form-input" rows="4" placeholder="Пишите сообщение в разметке HTML. Например: Привет! Приглашаем принять участие в нашем новом соревновании..." required></textarea>
+                    </div>
+                    <div style="text-align: right;">
+                        <button type="submit" class="btn btn-primary">Разослать объявление 📢</button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- Row 3: Comprehensive list of students registered -->
+        <div class="card reveal active" style="padding: 32px; overflow-x: auto;">
+            <h3 style="font-size: 1.2rem; margin-bottom: 24px;">👥 База зарегистрированных пользователей</h3>
+            
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Студент / Аккаунт</th>
+                        <th>Группа</th>
+                        <th>Ключевые навыки</th>
+                        <th>Управление</th>
+                    </tr>
+                </thead>
+                <tbody id="admin-users-table-body">
+                    <!-- Loaded dynamically by admin.js -->
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <!-- User detail card Modal -->
+    <div class="modal-overlay" id="admin-user-modal">
+        <div class="modal-content" style="max-width: 550px;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--color-border); padding-bottom: 16px; margin-bottom: 20px;">
+                <div>
+                    <h2 id="modal-user-name" style="font-size: 1.4rem; margin-bottom: 4px;">Загрузка...</h2>
+                    <code class="code-group" id="modal-user-group" style="padding: 2px 6px; border: 1px dashed; border-radius: 4px; font-weight: 700; font-size: 0.8rem;"></code>
+                </div>
+                <a href="" target="_blank" class="btn btn-primary" id="modal-user-tg-link" style="padding: 6px 14px; font-size: 0.85rem;">Написать</a>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px;">
+                <div>
+                    <span class="form-label" style="font-size: 0.75rem; text-transform: uppercase;">Био:</span>
+                    <p id="modal-user-bio" style="font-size: 0.92rem; color: var(--color-text-muted); font-style: italic; line-height: 1.5;"></p>
+                </div>
+                <div>
+                    <span class="form-label" style="font-size: 0.75rem; text-transform: uppercase;">Навыки:</span>
+                    <div class="tag-container" id="modal-user-skills"></div>
+                </div>
+                <div>
+                    <span class="form-label" style="font-size: 0.75rem; text-transform: uppercase;">Цели:</span>
+                    <div class="tag-container" id="modal-user-goals"></div>
+                </div>
+            </div>
+
+            <div style="text-align: right;">
+                <button class="btn btn-secondary" id="close-user-modal-btn">Закрыть</button>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        /* Modern Admin Tables Design */
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+        .admin-table th {
+            font-weight: 700;
+            color: var(--color-text-muted);
+            border-bottom: 2px solid var(--color-border);
+            padding: 12px 16px;
+        }
+        .admin-table td {
+            padding: 16px;
+            border-bottom: 1px solid var(--color-border);
+            vertical-align: middle;
+        }
+        .admin-table tr:hover {
+            background-color: var(--color-bg-light);
+        }
+        .admin-table th:first-child, .admin-table td:first-child {
+            padding-left: 0;
+            width: 50px;
+        }
+        .admin-table th:last-child, .admin-table td:last-child {
+            padding-right: 0;
+            text-align: right;
+        }
+    </style>
+
+    <!-- Script loading -->
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

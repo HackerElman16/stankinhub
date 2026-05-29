@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Поиск студентов StankinHub — МГТУ Станкин</title>
+    
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar scrolled">
+        <div class="nav-brand" onclick="window.location.href='/'">
+            <span>🎓</span> StankinHub
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link">Главная</a>
+            <a href="/explore" class="nav-link active">Студенты</a>
+            <a href="/matches" class="nav-link">Рекомендации</a>
+        </div>
+        <div class="nav-actions">
+            <a href="/profile" class="btn btn-secondary">Кабинет</a>
+        </div>
+    </nav>
+
+    <!-- Main Content Grid -->
+    <main class="container" style="padding-top: 100px;">
+        
+        <div style="margin-bottom: 40px;" class="reveal active">
+            <h2 style="font-size: 2rem; margin-bottom: 8px;">Поиск студентов МГТУ Станкин</h2>
+            <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+                Ищите единомышленников по имени, направлению обучения, или конкретным навыкам.
+            </p>
+        </div>
+
+        <!-- Filter Controls bar -->
+        <div class="card reveal active" style="padding: 24px; margin-bottom: 32px; display: flex; flex-direction: column; gap: 20px;">
+            
+            <!-- Row 1: Text search & skill selection -->
+            <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 16px;" class="grid-2">
+                <div class="form-group" style="margin: 0;">
+                    <input type="text" id="explore-search-input" class="form-input" placeholder="Поиск по имени, фамилии или био...">
+                </div>
+                <div class="form-group" style="margin: 0;">
+                    <select id="explore-skill-select" class="form-input" style="height: 48px;">
+                        <option value="">Все навыки</option>
+                        <option value="Python">Python</option>
+                        <option value="JavaScript">JavaScript</option>
+                        <option value="C++">C++</option>
+                        <option value="SolidWorks">SolidWorks</option>
+                        <option value="КОМПАС-3D">КОМПАС-3D</option>
+                        <option value="Figma">Figma</option>
+                        <option value="UI/UX Design">UI/UX Design</option>
+                        <option value="SCADA">SCADA</option>
+                        <option value="Маркетинг">Маркетинг</option>
+                        <option value="Excel">Excel</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Row 2: Stankin Directions Filters buttons -->
+            <div>
+                <span class="form-label" style="font-size: 0.78rem; text-transform: uppercase; margin-bottom: 10px;">Фильтровать по направлению Станкина:</span>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;" class="scroll-filters">
+                    <button class="btn btn-secondary filter-dir-btn" data-dir="И" style="border-left: 4px solid var(--color-idb);">🔵 ИТ (ИДБ)</button>
+                    <button class="btn btn-secondary filter-dir-btn" data-dir="М" style="border-left: 4px solid var(--color-mdb);">🔴 Маш (МДБ)</button>
+                    <button class="btn btn-secondary filter-dir-btn" data-dir="А" style="border-left: 4px solid var(--color-adb);">🟡 Авто (АДБ)</button>
+                    <button class="btn btn-secondary filter-dir-btn" data-dir="К" style="border-left: 4px solid var(--color-kdb);">🟣 Комп (КДБ)</button>
+                    <button class="btn btn-secondary filter-dir-btn" data-dir="Э" style="border-left: 4px solid var(--color-edb);">🟢 Экон (ЭДБ)</button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Student results Grid -->
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;" id="explore-grid-holder" class="grid-3">
+            <!-- Loaded dynamically by explore.js -->
+        </div>
+
+    </main>
+
+    <!-- Mobile Navigation Tab Bar -->
+    <div class="mobile-nav">
+        <div class="mobile-nav-items">
+            <a href="/" class="mobile-nav-item">
+                📊 <span>Главная</span>
+            </a>
+            <a href="/explore" class="mobile-nav-item active">
+                🔍 <span>Поиск</span>
+            </a>
+            <a href="/matches" class="mobile-nav-item">
+                🔥 <span>Матчи</span>
+            </a>
+            <a href="/profile" class="mobile-nav-item">
+                👤 <span>Профиль</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Script loading -->
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/explore.js"></script>
+</body>
+</html>

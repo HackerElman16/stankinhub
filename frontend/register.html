@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Создание профиля StankinHub — МГТУ Станкин</title>
+    
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body style="background-color: var(--color-bg-light); display: flex; flex-direction: column; min-height: 100vh;">
+
+    <!-- Minimal Header -->
+    <header style="height: 64px; display: flex; align-items: center; justify-content: center; background-color: #fff; border-bottom: 1px solid var(--color-border);">
+        <div class="nav-brand" style="color: var(--color-text-main);">
+            <span>🎓</span> StankinHub Регистрация
+        </div>
+    </header>
+
+    <!-- Main Registration wizard wrapper -->
+    <main style="flex: 1; display: flex; align-items: center; justify-content: center; padding: 40px 24px; padding-top: 40px;">
+        <div class="card reveal active" style="width: 100%; max-width: 580px; padding: 40px; box-shadow: var(--shadow-deep);">
+            
+            <!-- Progress indicator steps -->
+            <div style="display: flex; gap: 8px; margin-bottom: 40px;">
+                <div class="progress-step" style="flex: 1; height: 4px; background-color: var(--color-border); border-radius: 2px;"></div>
+                <div class="progress-step" style="flex: 1; height: 4px; background-color: var(--color-border); border-radius: 2px;"></div>
+                <div class="progress-step" style="flex: 1; height: 4px; background-color: var(--color-border); border-radius: 2px;"></div>
+                <div class="progress-step" style="flex: 1; height: 4px; background-color: var(--color-border); border-radius: 2px;"></div>
+                <div class="progress-step" style="flex: 1; height: 4px; background-color: var(--color-border); border-radius: 2px;"></div>
+                <div class="progress-step" style="flex: 1; height: 4px; background-color: var(--color-border); border-radius: 2px;"></div>
+            </div>
+
+            <!-- Steps Containers -->
+            <div id="registration-wizard">
+                
+                <!-- Step 1: Name -->
+                <div class="step-pane active" data-step="1">
+                    <h2 style="font-size: 1.6rem; margin-bottom: 12px; font-weight: 800;">Как тебя зовут?</h2>
+                    <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: 24px;">Представься сообществу Станкина. Укажи свое настоящее имя.</p>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="reg-firstname">Имя <span style="color: var(--color-mdb);">*</span></label>
+                        <input type="text" id="reg-firstname" class="form-input" placeholder="Например, Алексей" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="reg-lastname">Фамилия</label>
+                        <input type="text" id="reg-lastname" class="form-input" placeholder="Например, Иванов">
+                    </div>
+                </div>
+
+                <!-- Step 2: Group Prefix -->
+                <div class="step-pane" data-step="2">
+                    <h2 style="font-size: 1.6rem; margin-bottom: 12px; font-weight: 800;">Из какой ты группы?</h2>
+                    <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: 24px;">Напиши название группы. Мы определим направление и подберем нужные цвета.</p>
+                    
+                    <div class="form-group" style="margin-bottom: 30px;">
+                        <label class="form-label" for="reg-group">Академическая группа <span style="color: var(--color-mdb);">*</span></label>
+                        <div style="position: relative;">
+                            <input type="text" id="reg-group" class="form-input" placeholder="ИДБ-23-07" style="text-transform: uppercase;" required>
+                            <!-- Live color stripe indicator -->
+                            <div class="direction-indicator-stripe" id="group-color-stripe"></div>
+                        </div>
+                        <p class="form-label" id="group-status-text" style="font-size: 0.8rem; margin-top: 8px; font-weight: 500;">
+                            Используйте формат ХДБ-ГГ-НН (например, ИДБ-23-07)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Step 3: Skills -->
+                <div class="step-pane" data-step="3">
+                    <h2 style="font-size: 1.6rem; margin-bottom: 12px; font-weight: 800;">Чем ты умеешь заниматься?</h2>
+                    <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: 24px;">Выбери свои ключевые навыки (выбери хотя бы один).</p>
+                    
+                    <div class="tag-container" style="gap: 10px; margin-bottom: 24px;">
+                        <span class="tag skill-badge-select" data-skill="Python" style="cursor: pointer; padding: 8px 16px;">Python</span>
+                        <span class="tag skill-badge-select" data-skill="JavaScript" style="cursor: pointer; padding: 8px 16px;">JavaScript</span>
+                        <span class="tag skill-badge-select" data-skill="C++" style="cursor: pointer; padding: 8px 16px;">C++</span>
+                        <span class="tag skill-badge-select" data-skill="SolidWorks" style="cursor: pointer; padding: 8px 16px;">SolidWorks</span>
+                        <span class="tag skill-badge-select" data-skill="КОМПАС-3D" style="cursor: pointer; padding: 8px 16px;">КОМПАС-3D</span>
+                        <span class="tag skill-badge-select" data-skill="Figma" style="cursor: pointer; padding: 8px 16px;">Figma</span>
+                        <span class="tag skill-badge-select" data-skill="UI/UX Design" style="cursor: pointer; padding: 8px 16px;">UI/UX Design</span>
+                        <span class="tag skill-badge-select" data-skill="SCADA" style="cursor: pointer; padding: 8px 16px;">SCADA</span>
+                        <span class="tag skill-badge-select" data-skill="Маркетинг" style="cursor: pointer; padding: 8px 16px;">Маркетинг</span>
+                        <span class="tag skill-badge-select" data-skill="Excel" style="cursor: pointer; padding: 8px 16px;">Excel</span>
+                    </div>
+                </div>
+
+                <!-- Step 4: Goals -->
+                <div class="step-pane" data-step="4">
+                    <h2 style="font-size: 1.6rem; margin-bottom: 12px; font-weight: 800;">Каковы твои главные цели?</h2>
+                    <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: 24px;">Зачем ты регистрируешься на StankinHub?</p>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <div class="card goal-badge-select" data-goal="Найти команду для курсового/диплома" style="padding: 16px; cursor: pointer;">
+                            🤝 Найти команду для курсового или диплома
+                        </div>
+                        <div class="card goal-badge-select" data-goal="Запустить технологический стартап" style="padding: 16px; cursor: pointer;">
+                            🚀 Запустить технологический стартап
+                        </div>
+                        <div class="card goal-badge-select" data-goal="Соавторство в научных статьях" style="padding: 16px; cursor: pointer;">
+                            📚 Соавторство в научных статьях
+                        </div>
+                        <div class="card goal-badge-select" data-goal="Обмен опытом и нетворкинг" style="padding: 16px; cursor: pointer;">
+                            💬 Обмен опытом и нетворкинг
+                        </div>
+                        <div class="card goal-badge-select" data-goal="Найти ментора или наставника" style="padding: 16px; cursor: pointer;">
+                            🎓 Найти ментора или наставника
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5: Bio -->
+                <div class="step-pane" data-step="5">
+                    <h2 style="font-size: 1.6rem; margin-bottom: 12px; font-weight: 800;">Расскажи о себе кратко</h2>
+                    <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: 24px;">Твое био увидят другие студенты. ИИ будет сильно опираться на этот текст при подборе!</p>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="reg-bio">О себе (минимум 10 символов) <span style="color: var(--color-mdb);">*</span></label>
+                        <textarea id="reg-bio" class="form-input" rows="5" placeholder="Например: Студент 2 курса ИДБ, обожаю бэкенд разработку. Ищу дизайнера интерфейсов в команду на хакатон..." required></textarea>
+                    </div>
+                </div>
+
+                <!-- Step 6: Review -->
+                <div class="step-pane" data-step="6">
+                    <h2 style="font-size: 1.6rem; margin-bottom: 12px; font-weight: 800;">Проверь правильность данных</h2>
+                    <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: 24px;">Если всё верно, нажми «Завершить». ИИ запустит фоновый расчет совпадений.</p>
+                    
+                    <div class="card" style="padding: 20px; background-color: var(--color-bg-light); border-color: var(--color-border);">
+                        <h3 id="review-name" style="font-size: 1.25rem; margin-bottom: 8px;"></h3>
+                        <div style="margin-bottom: 16px;">
+                            <code class="code-group" id="review-group" style="padding: 4px 8px; border: 1px solid; border-radius: 4px; font-weight: 700;"></code>
+                        </div>
+                        
+                        <p class="form-label" style="font-size: 0.75rem; text-transform: uppercase;">Мои навыки:</p>
+                        <div class="tag-container" id="review-skills" style="margin-bottom: 16px;"></div>
+
+                        <p class="form-label" style="font-size: 0.75rem; text-transform: uppercase;">Мои цели:</p>
+                        <div class="tag-container" id="review-goals" style="margin-bottom: 16px;"></div>
+
+                        <p class="form-label" style="font-size: 0.75rem; text-transform: uppercase;">О себе:</p>
+                        <p id="review-bio" style="font-size: 0.92rem; font-style: italic; color: var(--color-text-muted);"></p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer navigation buttons -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 40px; border-top: 1px solid var(--color-border); padding-top: 24px;">
+                <button class="btn btn-secondary" id="prev-btn" style="visibility: hidden;">⬅️ Назад</button>
+                <button class="btn btn-primary" id="next-btn" disabled>Дальше ➡️</button>
+            </div>
+
+        </div>
+    </main>
+
+    <style>
+        .step-pane {
+            display: none;
+        }
+        .step-pane.active {
+            display: block;
+            animation: toast-in 300ms ease forwards;
+        }
+        .progress-step.active {
+            background-color: var(--color-primary) !important;
+        }
+        .goal-badge-select.tag-accent {
+            border-color: var(--color-primary) !important;
+            background-color: var(--color-primary-light) !important;
+        }
+    </style>
+
+    <!-- Script loading -->
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/store.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/register.js"></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StankinHub — Профессиональный AI-матчинг студентов МГТУ Станкин</title>
+    
+    <!-- Meta Descriptions SEO -->
+    <meta name="description" content="StankinHub — профессиональная AI-платформа МГТУ Станкин для быстрого поиска команд, соавторов дипломных и научных работ, стартап-партнеров.">
+    
+    <!-- Design CSS Sheets -->
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- 1. Navigation Bar -->
+    <nav class="navbar" id="main-navbar">
+        <div class="nav-brand" onclick="window.location.href='/'">
+            <span>🎓</span> StankinHub
+        </div>
+        <div class="nav-links">
+            <a href="/" class="nav-link active">Главная</a>
+            <a href="/explore" class="nav-link">Студенты</a>
+            <a href="/matches" class="nav-link">Рекомендации</a>
+        </div>
+        <div class="nav-actions">
+            <a href="/login" class="btn btn-secondary" id="nav-login-btn">Войти</a>
+            <a href="/profile" class="btn btn-primary" id="nav-profile-btn" style="display: none;">Личный кабинет</a>
+        </div>
+    </nav>
+
+    <!-- 2. Hero Header Section -->
+    <header class="hero">
+        <div class="hero-content reveal active">
+            <div class="hero-subtitle">
+                ⚡️ ИИ-помощник для МГТУ СТАНКИН
+            </div>
+            <h1 class="hero-title">Найди идеального напарника в Станкине</h1>
+            <p class="hero-desc">
+                Регистрируйся, указывай свои навыки и цели. Локальная нейросеть Ollama подберет идеальных людей для стартапов, научных работ, хакатонов и объяснит почему.
+            </p>
+            <div style="display: flex; gap: 16px; margin-bottom: 48px;">
+                <a href="/login" class="btn btn-primary" style="padding: 14px 28px; font-size: 1rem;">Найти людей прямо сейчас</a>
+                <a href="#how-it-works" class="btn btn-secondary" style="padding: 14px 28px; font-size: 1rem; color: #fff; border-color: rgba(255,255,255,0.2); background: transparent;">Как это работает</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">140+</span>
+                    <span class="stat-label">Студентов</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">88%</span>
+                    <span class="stat-label">Точность подбора</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">2 мин</span>
+                    <span class="stat-label">Регистрация</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-card-wrapper">
+                <div class="card match-card" style="--direction-color: #4149f2; transform: rotate(2deg);">
+                    <div class="match-card-header">
+                        <div style="display: flex; align-items: center; gap: 12px;">
+                            <div class="avatar" style="--direction-color: #4149f2;">АИ</div>
+                            <div>
+                                <h4 style="font-size: 0.95rem; font-weight: 700; color: #1d1d21;">Алексей Иванов</h4>
+                                <code class="code-group" style="color: #4149f2; font-size: 0.75rem;">ИДБ-23-07</code>
+                            </div>
+                        </div>
+                        <div class="match-score" style="--direction-color: #4149f2; font-size: 1.6rem;">94%</div>
+                    </div>
+                    <div class="ai-explanation" style="font-size: 0.8rem; padding: 8px 12px; margin: 10px 0;">
+                        💡 Вы оба интересуетесь бэкендом на Python и мечтаете сделать крупный проект для Станкина!
+                    </div>
+                    <div class="tag-container" style="gap: 4px;">
+                        <span class="tag" style="font-size: 0.7rem; padding: 2px 6px;">Python</span>
+                        <span class="tag" style="font-size: 0.7rem; padding: 2px 6px;">SQL</span>
+                        <span class="tag" style="font-size: 0.7rem; padding: 2px 6px;">Docker</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. Student Pain Points Section -->
+    <section style="padding: 100px 0; background-color: var(--color-bg-light);">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 60px;" class="reveal">
+                <h2 style="font-size: 2.2rem; margin-bottom: 16px;">Почему StankinHub?</h2>
+                <p style="color: var(--color-text-muted); max-width: 600px; margin: 0 auto;">С какими трудностями сталкиваются студенты МГТУ Станкин каждый день, и как наша AI-система решает их.</p>
+            </div>
+            
+            <div class="grid-3">
+                <div class="card reveal">
+                    <span style="font-size: 2.5rem; display: block; margin-bottom: 16px;">🤝</span>
+                    <h3 style="font-size: 1.25rem; margin-bottom: 12px;">Сложно найти команду</h3>
+                    <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+                        У вас есть крутая идея для курсового проектирования или хакатона, но вы не знаете, кто на вашей или соседней кафедре умеет кодить или рисовать дизайн.
+                    </p>
+                </div>
+                <div class="card reveal">
+                    <span style="font-size: 2.5rem; display: block; margin-bottom: 16px;">📚</span>
+                    <h3 style="font-size: 1.25rem; margin-bottom: 12px;">Одиночество в науке</h3>
+                    <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+                        Написание дипломной работы или научной статьи требует междисциплинарного подхода. Инженеру МДБ нужен программист ИДБ для автоматизации расчетов.
+                    </p>
+                </div>
+                <div class="card reveal">
+                    <span style="font-size: 2.5rem; display: block; margin-bottom: 16px;">🚀</span>
+                    <h3 style="font-size: 1.25rem; margin-bottom: 12px;">Мертворожденные стартапы</h3>
+                    <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+                        Разработчики делают сервисы, которыми никто не пользуется, а экономисты ЭДБ пишут бизнес-планы без MVP. StankinHub объединяет их в команды.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. How It Works Section -->
+    <section id="how-it-works" style="padding: 100px 0; background-color: #fff;">
+        <div class="container">
+            <div style="text-align: center; margin-bottom: 80px;" class="reveal">
+                <h2 style="font-size: 2.2rem; margin-bottom: 16px;">Простой путь к сотрудничеству</h2>
+                <p style="color: var(--color-text-muted); max-width: 600px; margin: 0 auto;">Всего четыре шага отделяют тебя от синергии интересов.</p>
+            </div>
+
+            <div class="grid-4">
+                <div class="reveal" style="text-align: center;">
+                    <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--color-primary-light); color: var(--color-primary); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; margin: 0 auto 20px auto; font-family: var(--font-heading);">1</div>
+                    <h4 style="font-size: 1.1rem; margin-bottom: 8px;">Регистрация в боте</h4>
+                    <p style="color: var(--color-text-muted); font-size: 0.9rem;">Быстрый вход через виджет Telegram или кнопками в чате.</p>
+                </div>
+                <div class="reveal" style="text-align: center; transition-delay: 100ms;">
+                    <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--color-primary-light); color: var(--color-primary); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; margin: 0 auto 20px auto; font-family: var(--font-heading);">2</div>
+                    <h4 style="font-size: 1.1rem; margin-bottom: 8px;">Заполнение профиля</h4>
+                    <p style="color: var(--color-text-muted); font-size: 0.9rem;">Укажи навыки, цели и направление обучения в Станкине.</p>
+                </div>
+                <div class="reveal" style="text-align: center; transition-delay: 200ms;">
+                    <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--color-primary-light); color: var(--color-primary); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; margin: 0 auto 20px auto; font-family: var(--font-heading);">3</div>
+                    <h4 style="font-size: 1.1rem; margin-bottom: 8px;">AI-Анализ Gemma</h4>
+                    <p style="color: var(--color-text-muted); font-size: 0.9rem;">Нейросеть рассчитывает веса пересечений и обосновывает матчи.</p>
+                </div>
+                <div class="reveal" style="text-align: center; transition-delay: 300ms;">
+                    <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--color-primary-light); color: var(--color-primary); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: 800; margin: 0 auto 20px auto; font-family: var(--font-heading);">4</div>
+                    <h4 style="font-size: 1.1rem; margin-bottom: 8px;">Связь в Telegram</h4>
+                    <p style="color: var(--color-text-muted); font-size: 0.9rem;">Один клик — и ты уже общаешься со своим напарником напрямую!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Interactive FAQ List -->
+    <section style="padding: 100px 0; background-color: var(--color-bg-light);">
+        <div class="container" style="max-width: 800px;">
+            <div style="text-align: center; margin-bottom: 60px;" class="reveal">
+                <h2 style="font-size: 2.2rem; margin-bottom: 16px;">Часто задаваемые вопросы</h2>
+            </div>
+
+            <div class="reveal" style="display: flex; flex-direction: column; gap: 16px;">
+                <div class="card" style="padding: 20px; cursor: pointer;" onclick="this.querySelector('.faq-answer').classList.toggle('active')">
+                    <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+                        <span>Как ИИ рассчитывает процент совпадения?</span>
+                        <span>➕</span>
+                    </div>
+                    <div class="faq-answer" style="max-height: 0; overflow: hidden; transition: var(--transition-normal); margin-top: 10px; color: var(--color-text-muted); font-size: 0.92rem;">
+                        Платформа использует локальную языковую модель gemma4:e2b через Ollama. Она анализирует семантическую близость ваших навыков, пересечение академических целей и описываемое в био отношение к проектам. Если Ollama временно недоступна, запускается точный резервный алгоритм ключевых слов.
+                    </div>
+                </div>
+
+                <div class="card" style="padding: 20px; cursor: pointer;" onclick="this.querySelector('.faq-answer').classList.toggle('active')">
+                    <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+                        <span>Какие направления обучения Станкина поддерживаются?</span>
+                        <span>➕</span>
+                    </div>
+                    <div class="faq-answer" style="max-height: 0; overflow: hidden; transition: var(--transition-normal); margin-top: 10px; color: var(--color-text-muted); font-size: 0.92rem;">
+                        Мы поддерживаем все ключевые направления бакалавриата и специалитета: ИДБ (Информационные технологии), МДБ (Машиностроение), АДБ (Автоматизация), КДБ (Компьютерные системы) и ЭДБ (Экономика). У каждого направления на сайте есть свой уникальный акцентный цвет.
+                    </div>
+                </div>
+
+                <div class="card" style="padding: 20px; cursor: pointer;" onclick="this.querySelector('.faq-answer').classList.toggle('active')">
+                    <div style="display: flex; justify-content: space-between; align-items: center; font-weight: 700;">
+                        <span>Безопасно ли входить через Telegram?</span>
+                        <span>➕</span>
+                    </div>
+                    <div class="faq-answer" style="max-height: 0; overflow: hidden; transition: var(--transition-normal); margin-top: 10px; color: var(--color-text-muted); font-size: 0.92rem;">
+                        Да, вход осуществляется через официальный виджет Telegram Login Widget. Все передаваемые данные верифицируются на сервере с помощью HMAC-SHA256 подписи с использованием секретного ключа бота. Мы получаем только общедоступную информацию вашего аккаунта (имя, username и фото).
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Footer Section -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div>
+                <div class="footer-brand">🎓 StankinHub</div>
+                <p style="font-size: 0.9rem; line-height: 1.6; max-width: 320px;">
+                    Создано с любовью для студентов и академического сообщества МГТУ «Станкин». 
+                </p>
+            </div>
+            <div>
+                <h4 class="footer-title">Разделы</h4>
+                <div class="footer-links">
+                    <a href="/">Главная</a>
+                    <a href="/explore">Поиск студентов</a>
+                    <a href="/matches">Рекомендации ИИ</a>
+                </div>
+            </div>
+            <div>
+                <h4 class="footer-title">Поддержка</h4>
+                <div class="footer-links">
+                    <a href="https://t.me/StankinHubBot">Телеграм Бот</a>
+                    <a href="/404">Сообщить о баге</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 StankinHub. Все права защищены. Официальный цвет Lebedev Design.</p>
+            <p>Сделано в МГТУ СТАНКИН</p>
+        </div>
+    </footer>
+
+    <!-- Mobile Navigation Tab Bar -->
+    <div class="mobile-nav">
+        <div class="mobile-nav-items">
+            <a href="/" class="mobile-nav-item active">
+                📊 <span>Главная</span>
+            </a>
+            <a href="/explore" class="mobile-nav-item">
+                🔍 <span>Поиск</span>
+            </a>
+            <a href="/matches" class="mobile-nav-item">
+                🔥 <span>Матчи</span>
+            </a>
+            <a href="/profile" class="mobile-nav-item">
+                👤 <span>Профиль</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Script assets loading -->
+    <script src="js/api.js"></script>
+    <script src="js/utils.js"></script>
+    <script>
+        // Check for scroll background navbar transformation
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('main-navbar');
+            if (window.scrollY > 60) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Toggle user navbar link if logged in
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = API.getToken();
+            if (token) {
+                document.getElementById('nav-login-btn').style.display = 'none';
+                document.getElementById('nav-profile-btn').style.display = 'inline-flex';
+            }
+        });
+    </script>
+    
+    <style>
+        .faq-answer.active {
+            max-height: 200px !important;
+        }
+    </style>
+</body>
+</html>

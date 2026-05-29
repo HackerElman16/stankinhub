@@ -1,0 +1,72 @@
+# --- StankinHub Git Ignore ---
+
+# Environment variables (Contain secrets/keys)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Database files (Local storage)
+*.db
+*.sqlite3
+backend/data/*
+!backend/data/.gitkeep
+
+# System & Application logs
+*.log
+stankinhub.log
+
+# Python compilation files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+.venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Pytest / Coverage / Linting
+.cache/
+.pytest_cache/
+.coverage
+.htmlcov/
+.tox/
+.noscript/
+
+# IDE / Editors config
+.vscode/
+.idea/
+*.swp
+*.swo
+.project
+.pydevproject
+.settings/
+
+# Operating System files
+.DS_Store
+Thumbs.db
+desktop.ini
